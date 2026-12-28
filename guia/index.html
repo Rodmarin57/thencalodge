@@ -50,6 +50,15 @@
   nav a.pill { color:#fff; font-size:12px; letter-spacing:.12em; text-transform:uppercase; border:1px solid rgba(255,255,255,.6); padding:9px 16px; border-radius:999px; text-decoration:none; }
   nav.scrolled a.pill { color:var(--ink); border-color:var(--ink); }
 
+  nav .nav-r { display:flex; align-items:center; gap:10px; }
+  .lang { display:inline-flex; padding:3px; border-radius:999px; background:rgba(255,255,255,.2); backdrop-filter:blur(4px); transition:background .4s; }
+  .lang a { min-width:34px; padding:7px 10px; text-align:center; font-size:12px; font-weight:500; letter-spacing:.1em; color:rgba(255,255,255,.85); text-decoration:none; border-radius:999px; transition:background .25s, color .25s; }
+  .lang a.on { background:#faf8f4; color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.12); }
+  nav.scrolled .lang { background:#ece7dc; }
+  nav.scrolled .lang a { color:var(--muted); }
+  nav.scrolled .lang a.on { background:#fff; color:var(--ink); }
+  @media (max-width:520px) { nav a.pill { display:none; } }
+
   .hero { position:relative; height:80svh; min-height:540px; overflow:hidden; background:var(--night); color:#fff; }
   .hero img { width:100%; height:100%; object-fit:cover; display:block; }
   .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,12,8,.4) 0%,rgba(10,12,8,.08) 38%,rgba(10,12,8,.7) 100%); }
@@ -305,7 +314,7 @@
 
 <nav id="nav">
   <div class="logo">Thenca<small>Guía</small></div>
-  <a class="pill" href="https://wa.me/56979352805?text=Hola%20Rodrigo%2C%20estoy%20alojando%20en%20Thenca%20Lodge%20y%20tengo%20una%20consulta" target="_blank" rel="noopener">WhatsApp</a>
+  <div class="nav-r"><div class="lang" role="group" aria-label="Language"><a href="./" hreflang="es" class="on" aria-current="true">ES</a><a href="en/" hreflang="en">EN</a><a href="de/" hreflang="de">DE</a></div><a class="pill" href="https://wa.me/56979352805?text=Hola%20Rodrigo%2C%20estoy%20alojando%20en%20Thenca%20Lodge%20y%20tengo%20una%20consulta" target="_blank" rel="noopener">WhatsApp</a></div>
 </nav>
 
 <header class="hero">
@@ -651,14 +660,14 @@
 }
 (function(){var b=document.getElementById('offBtn'),t=document.getElementById('offTxt');if(!b)return;
 var ok=function(){b.textContent='Guardada ✓';b.disabled=true;t.textContent='Lista: ya puedes leer la guía sin internet. Los mapas y el WhatsApp sí necesitan conexión.';};
-if(localStorage.getItem('guiaGuardada')&&'serviceWorker' in navigator)ok();
+if(localStorage.getItem('guiaGuardada:'+location.pathname)&&'serviceWorker' in navigator)ok();
 b.addEventListener('click',function(){
  if(!('serviceWorker' in navigator)||!('caches' in window)||location.protocol==='file:'){t.textContent='Para guardarla, abre la guía desde su link web en Chrome o Safari.';return;}
  b.textContent='Guardando…';
  navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready;})
  .then(function(){return caches.open('thenca-guia-v1');})
  .then(function(c){return c.add(location.pathname);})
- .then(function(){localStorage.setItem('guiaGuardada','1');ok();})
+ .then(function(){localStorage.setItem('guiaGuardada:'+location.pathname,'1');ok();})
  .catch(function(){b.textContent='Guardar guía';t.textContent='No se pudo guardar. Revisa tu conexión e inténtalo otra vez.';});
 });})();
 (function(){var sc=document.getElementById('scroller');if(!sc)return;
