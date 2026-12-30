@@ -100,6 +100,7 @@
   .aviso .ic svg { width:28px; height:28px; display:block; }
 
   .btn-oscuro, .btn-oro, .btn-claro { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:46px; padding:0 24px; border-radius:999px; text-decoration:none; font:500 14px 'Jost',sans-serif; letter-spacing:.05em; border:0; cursor:pointer; margin-top:14px; transition:transform .2s, background .2s; }
+  .rutas { display:flex; flex-wrap:wrap; gap:0 10px; }
   .btn-oscuro { background:var(--night); color:#fff; }
   .btn-oro { background:var(--gold); color:#1b1407; }
   .btn-claro { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.45); }
@@ -345,8 +346,8 @@
     <ol class="pasos">
       <li class="paso"><span class="n"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s14-13 14-24a14 14 0 0 0-28 0c0 11 14 24 14 24z"/><circle cx="24" cy="20" r="5"/></svg></span><div>
         <h3>Sigue la ruta</h3>
-        <p>Abre la ubicación exacta de la cabaña en Google Maps.</p>
-        <a class="btn-oscuro" href="https://maps.app.goo.gl/G6jhhJgQCyRu5oDb6?g_st=iw" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <p>Elige tu app de mapas para llegar a la cabaña.</p>
+        <div class="rutas"><a class="btn-oscuro" href="https://maps.app.goo.gl/G6jhhJgQCyRu5oDb6?g_st=iw" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="btn-oscuro" href="https://waze.com/ul?q=Thenca%20Lodge%20Litueche%20Navidad&navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a></div>
       </div></li>
       <li class="paso"><span class="n"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 32v-7l4-9h28l4 9v7z"/><circle cx="14" cy="33" r="3.5"/><circle cx="34" cy="33" r="3.5"/><path d="M6 25h36"/></svg></span><div>
         <h3>Estaciona</h3>
